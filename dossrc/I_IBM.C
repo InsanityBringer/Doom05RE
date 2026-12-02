@@ -621,7 +621,7 @@ int IO_ResetMouse (void)
 
 void IO_StartupMouse()
 {
-	void* far function;
+	void(__interrupt __far *function)(int, int, int);
 	sd->mousepresent = false;
 	if (IO_ResetMouse() == 65535)
 	{
@@ -630,9 +630,10 @@ void IO_StartupMouse()
 		dpmi_lockregion((void*)IO_MouseService, 4096);
 		regs.w.ax = 12;
 		regs.w.cx = 255;
-		regs.x.edx = FP_OFF(IO_MouseService);
+		function = IO_MouseService;
+		regs.x.edx = FP_OFF(function);
 		segread(&segregs);
-		segregs.es = FP_SEG(IO_MouseService);
+		segregs.es = FP_SEG(function);
 		int386x(0x33, &regs, &regs, &segregs);
 	}
 	else
