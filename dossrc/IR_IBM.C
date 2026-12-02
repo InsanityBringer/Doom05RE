@@ -362,7 +362,7 @@ void IO_GetPalette(byte *pal)
 		return;
 	}
 	IO_WaitVBL(1);
-	outp(PEL_WRITE_ADR, 0);
+	outp(PEL_READ_ADR, 0);
 	for(i = 0; i < 768; i++)
 	{
 		*pal++ = inp(PEL_DATA) << 2;
