@@ -190,7 +190,7 @@ void dpmi_lockregion(void *addr, size_t size)
 	regs.w.si = (unsigned short)(size >> 16);
 	regs.w.di = (unsigned short)(size & 0xFFFF);
 	
-	int386(31, &regs, &regs);
+	int386(0x31, &regs, &regs);
 }
 
 void dpmi_unlockregion(void *addr, size_t size)
@@ -203,7 +203,7 @@ void dpmi_unlockregion(void *addr, size_t size)
 	regs.w.si = (unsigned short)(size >> 16);
 	regs.w.di = (unsigned short)(size & 0xFFFF);
 	
-	int386(31, &regs, &regs);
+	int386(0x31, &regs, &regs);
 }
 
 void IO_ClearKeys()
