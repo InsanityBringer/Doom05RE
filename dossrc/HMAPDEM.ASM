@@ -71,8 +71,6 @@ PUBLIC	D_MapRow_
 	shl ebx,07h
 	mov	ecx,[_dm_yfrac]
 	shl	ecx,07h
-	or	ecx,eax
-
 	mov	edx,[_dm_xstep]
 	shl	edx,07h
 	mov	ebp,[_dm_ystep]
